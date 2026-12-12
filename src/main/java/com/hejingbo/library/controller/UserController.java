@@ -45,6 +45,12 @@ public class UserController {
         return ApiResponse.ok(UserView.from(AuthContext.get()));
     }
 
+    @GetMapping("/{id}")
+    public ApiResponse<UserView> detail(@PathVariable String id) {
+        AuthContext.requireStaff();
+        return ApiResponse.ok(userService.get(id));
+    }
+
     @PutMapping("/me")
     @LogOperation("修改个人资料")
     public ApiResponse<UserView> updateProfile(@Valid @RequestBody ProfileUpdateRequest request) {
