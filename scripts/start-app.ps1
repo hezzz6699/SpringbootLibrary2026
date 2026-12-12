@@ -1,4 +1,4 @@
-# 启动已经打包好的 SpringbootLibrary2026（thin jar + target/lib）。
+﻿# 启动已经打包好的 SpringbootLibrary2026（thin jar + target/lib）。
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $jar = Join-Path $projectRoot 'target\SpringbootLibrary2026.jar'

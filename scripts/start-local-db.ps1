@@ -1,4 +1,4 @@
-# 启动项目专用的 MySQL 8.4 实例（端口 3307），不会影响系统中已有的 3306 MySQL 服务。
+﻿# 启动项目专用的 MySQL 8.4 实例（端口 3307），不会影响系统中已有的 3306 MySQL 服务。
 # 使用前请确认 D:\java\mysql\bin\mysqld.exe 存在；如安装路径不同，修改 $MysqlBase。
 param(
     [string]$MysqlBase = 'D:\java\mysql',

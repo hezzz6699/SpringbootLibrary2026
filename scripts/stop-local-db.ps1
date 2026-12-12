@@ -1,4 +1,4 @@
-# 停止由 start-local-db.ps1 启动的 MySQL 实例（只停止 3307 端口对应的进程）。
+﻿# 停止由 start-local-db.ps1 启动的 MySQL 实例（只停止 3307 端口对应的进程）。
 $ErrorActionPreference = 'Stop'
 $port = 3307
 $conn = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue

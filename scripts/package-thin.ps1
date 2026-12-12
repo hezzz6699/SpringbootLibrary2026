@@ -1,4 +1,4 @@
-# 生成“代码与依赖分离”的发布包：target/SpringbootLibrary2026.jar + target/lib/
+﻿# 生成“代码与依赖分离”的发布包：target/SpringbootLibrary2026.jar + target/lib/
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $projectRoot
