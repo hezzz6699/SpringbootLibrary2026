@@ -17,16 +17,16 @@ if (-not (Test-Path $mysqld)) {
 
 New-Item -ItemType Directory -Force -Path $dataDir, $logDir | Out-Null
 
-if (-not (Test-Path (Join-Path $dataDir 'mysql'))) {
-    Write-Host '初始化 MySQL 数据目录（root 空密码，仅用于本地演示）...'
-    & $mysqld --no-defaults --initialize-insecure --basedir=$MysqlBase --datadir=$dataDir --console
-    if ($LASTEXITCODE -ne 0) { throw 'MySQL 初始化失败。' }
-}
-
 $listening = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue
 if ($listening) {
     Write-Host "端口 $Port 已在监听，MySQL 应该已经启动。"
     exit 0
+}
+
+if (-not (Test-Path (Join-Path $dataDir 'mysql'))) {
+    Write-Host '初始化 MySQL 数据目录（root 空密码，仅用于本地演示）...'
+    & $mysqld --no-defaults --initialize-insecure --basedir=$MysqlBase --datadir=$dataDir --console
+    if ($LASTEXITCODE -ne 0) { throw 'MySQL 初始化失败。' }
 }
 
 Write-Host "启动 MySQL $Port ..."
