@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SpringbootLibrary2026 ER 图</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fb; color: #172033; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .page { width: 1360px; padding: 30px 34px 36px; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+    .head h1 { margin: 0; font-size: 25px; letter-spacing: -.5px; }
+    .head p { margin: 6px 0 0; color: #7c879c; font-size: 12px; }
+    .legend { display: flex; gap: 14px; color: #64748b; font-size: 10px; align-items: center; }
+    .legend b { color: #4f46e5; }
+    .canvas { position: relative; width: 1292px; height: 1215px; background: #fff; border: 1px solid #e7eaf1; border-radius: 20px; box-shadow: 0 18px 44px rgba(15,23,42,.07); overflow: hidden; }
+    .canvas::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#dbe2ef 1px, transparent 1px); background-size: 22px 22px; opacity: .45; }
+    svg.links { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .link { fill: none; stroke: #94a3b8; stroke-width: 1.35; marker-end: url(#arrow); }
+    .link.dashed { stroke-dasharray: 5 4; }
+    .link-label { fill: #64748b; font-size: 9.5px; letter-spacing: .3px; }
+    .link-label-bg { fill: #fff; opacity: .94; }
+    .entity { position: absolute; z-index: 2; width: 310px; background: #fff; border: 1px solid #dfe5ef; border-radius: 12px; box-shadow: 0 8px 22px rgba(15,23,42,.08); overflow: hidden; }
+    .ent-head { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 11px; color: #fff; background: linear-gradient(105deg, var(--c1), var(--c2)); }
+    .ent-head b { font-size: 11px; letter-spacing: .6px; }
+    .ent-head small { margin-left: auto; font-size: 9px; color: rgba(255,255,255,.72); letter-spacing: .5px; }
+    .ent-icon { width: 19px; height: 19px; border-radius: 6px; background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 9px; font-weight: 700; }
+    .ent-table { width: 100%; border-collapse: collapse; }
+    .ent-table td { padding: 3.5px 8px; border-bottom: 1px solid #f2f4f8; font-size: 9.5px; vertical-align: middle; }
+    .ent-table tr:last-child td { border-bottom: 0; }
+    .ent-table .key { width: 24px; color: #b1b9c8; font-weight: 700; font-size: 8px; }
+    .ent-table .key.pk { color: #d97706; }
+    .ent-table .key.fk { color: #0284c7; }
+    .ent-table .key.uk { color: #7c3aed; }
+    .ent-table .name { width: 91px; font-weight: 600; color: #334155; }
+    .ent-table .type { width: 55px; color: #94a3b8; font-size: 8.5px; }
+    .ent-table .desc { color: #8792a6; font-size: 8.5px; text-align: right; }
+    .entity.note { border-style: dashed; }
+    .entity.note .ent-head { background: #f8fafc; color: #475569; border-bottom: 1px dashed #dfe5ef; }
+    .entity.note .ent-head small { color: #94a3b8; }
+    .note-box { padding: 10px 12px; color: #64748b; font-size: 9.5px; line-height: 1.8; }
+    .note-box b { color: #334155; }
+    .footnote { margin-top: 12px; color: #94a3b8; font-size: 9.5px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="head">
+        <div><h1>SpringbootLibrary2026 · 数据库 E-R 图</h1>
+            <p>MySQL 8.4 · 7 张业务表 + 1 张审计表 · 用户单表继承 ADMIN / OPERATOR / STUDENT / TEACHER</p></div>
+        <div class="legend"><span><b>PK</b> 主键</span><span><b>FK</b> 外键</span><span><b>UK</b> 唯一键</span><span>1 : N 一对多</span></div>
+    </div>
+    <div class="canvas" id="canvas">
+        <svg class="links" id="links" width="1292" height="1215">
+            <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"></path>
+                </marker>
+            </defs>
+        </svg>
+    </div>
+    <div class="footnote"><span>说明：借还以 BookCopy 为最小单位；BookAttachment 保存封面与相关图片；Reservation 通过 BookCopy.reserved_for_id 锁定到书副本。</span><span>HeJingBo · 2026</span></div>
+</div>
+<script>
+const entities = [
+    { id: 'user', title: 'SYS_USER', sub: '用户（单表继承）', x: 46, y: 28, c1: '#4f46e5', c2: '#7c3aed', fields: [
+        ['PK', 'id', 'char(36)', ''], ['', 'name', 'varchar', '姓名'], ['', 'password', 'varchar', 'BCrypt'], ['UK', 'phone', 'varchar', '手机号'],
+        ['', 'role', 'varchar', '角色'], ['', 'major', 'varchar', '专业'], ['', 'user_type', 'varchar', '继承类型'], ['', 'enabled', 'boolean', '启用'],
+        ['', 'grade / college', 'varchar', '学生'], ['', 'title / area / duty', 'varchar', '教师/馆员'], ['', 'login_time', 'datetime', '最后登录'], ['', 'create_time', 'datetime', '']
+    ]},
+    { id: 'book', title: 'BOOK', sub: '图书书目', x: 466, y: 28, c1: '#0284c7', c2: '#0ea5e9', fields: [
+        ['PK', 'id', 'char(36)', ''], ['', 'title', 'varchar', '书名'], ['', 'author', 'varchar', '作者'], ['', 'type', 'varchar', '类型'],
+        ['', 'publisher', 'varchar', '出版社'], ['', 'days', 'int', '借期天数'], ['', 'price', 'double', '价格'], ['', 'stock', 'int', '可借库存'],
+        ['', 'total_copies', 'int', '总副本'], ['', 'status', 'varchar', '正常/废弃'], ['', 'cover_url', 'varchar', '封面'], ['', 'introduction', 'text', '简介']
+    ]},
+    { id: 'attachment', title: 'BOOK_ATTACHMENT', sub: '图书图片附件', x: 886, y: 28, c1: '#0f766e', c2: '#14b8a6', fields: [
+        ['PK', 'id', 'char(36)', ''], ['FK', 'book_id', 'char(36)', '所属图书'], ['', 'file_name', 'varchar', '存储名'], ['', 'original_name', 'varchar', '原文件名'],
+        ['', 'content_type', 'varchar', 'MIME'], ['', 'file_size', 'bigint', '字节'], ['', 'url', 'varchar', '访问地址'], ['', 'cover', 'boolean', '封面'],
+        ['', 'sort_order', 'int', '排序'], ['', 'create_time', 'datetime', '']
+    ]},
+    { id: 'reservation', title: 'RESERVATION', sub: '预约队列', x: 46, y: 480, c1: '#b45309', c2: '#f59e0b', fields: [
+        ['PK', 'id', 'char(36)', ''], ['FK', 'book_id', 'char(36)', '图书'], ['FK', 'user_id', 'char(36)', '读者'], ['', 'reserve_time', 'datetime', '预约时间'],
+        ['', 'ready_time', 'datetime', '到书时间'], ['', 'expire_time', 'datetime', '保留截止'], ['', 'status', 'varchar', '队列状态'], ['', 'notified', 'boolean', '已推送']
+    ]},
+    { id: 'copy', title: 'BOOK_COPY', sub: '图书副本', x: 466, y: 430, c1: '#7e22ce', c2: '#a855f7', fields: [
+        ['PK', 'id', 'char(36)', ''], ['FK', 'book_id', 'char(36)', '图书'], ['UK', 'copy_code', 'varchar', '副本编号'], ['', 'is_borrowed', 'boolean', '已借出'],
+        ['FK', 'reserved_for_id', 'char(36)', '预约锁定'], ['', 'reserved_at', 'datetime', '锁定时间']
+    ]},
+    { id: 'notification', title: 'NOTIFICATION', sub: '站内消息', x: 46, y: 790, c1: '#be123c', c2: '#fb7185', fields: [
+        ['PK', 'id', 'char(36)', ''], ['FK', 'user_id', 'char(36)', '接收人'], ['', 'title', 'varchar', '标题'], ['', 'content', 'varchar', '内容'],
+        ['', 'type', 'varchar', '类型'], ['', 'link', 'varchar', '跳转'], ['', 'is_read', 'boolean', '已读'], ['', 'create_time', 'datetime', '']
+    ]},
+    { id: 'loan', title: 'LOAN', sub: '借阅记录', x: 466, y: 790, c1: '#1d4ed8', c2: '#3b82f6', fields: [
+        ['PK', 'id', 'char(36)', ''], ['FK', 'book_copy_id', 'char(36)', '副本'], ['FK', 'user_id', 'char(36)', '借阅人'], ['', 'borrow_date', 'datetime', '借出'],
+        ['', 'due_date', 'datetime', '应还'], ['', 'return_date', 'datetime', '归还'], ['', 'status', 'varchar', '借阅中/已还/逾期'], ['', 'overdue_notified', 'boolean', '逾期提醒']
+    ]},
+    { id: 'log', title: 'OPERATION_LOG', sub: 'AOP 操作审计', x: 886, y: 790, c1: '#475569', c2: '#64748b', fields: [
+        ['PK', 'id', 'char(36)', ''], ['', 'user_id', 'char(36)', '逻辑关联'], ['', 'user_name', 'varchar', '操作人'], ['', 'action', 'varchar', '动作'],
+        ['', 'method', 'varchar', 'HTTP'], ['', 'uri', 'varchar', 'URI'], ['', 'ip', 'varchar', 'IP'], ['', 'success', 'boolean', '结果'],
+        ['', 'duration_ms', 'bigint', '耗时'], ['', 'create_time', 'datetime', '']
+    ]}
+];
+
+const relations = [
+    { from: 'user', to: 'reservation', label: '预约 1:N', sideFrom: 'bottom', sideTo: 'top' },
+    { from: 'user', to: 'copy', label: '锁定 1:1', via: [[300, 340], [390, 340], [390, 430], [466, 430]], labelAt: [392, 372] },
+    { from: 'user', to: 'loan', label: '借阅 1:N', via: [[356, 390], [410, 390], [410, 885], [466, 885]], labelAt: [412, 650] },
+    { from: 'user', to: 'notification', label: '通知 1:N', via: [[46, 220], [18, 220], [18, 900], [46, 900]], labelAt: [30, 870] },
+    { from: 'book', to: 'copy', label: '拥有 1:N', sideFrom: 'bottom', sideTo: 'top' },
+    { from: 'book', to: 'attachment', label: '图片 1:N', sideFrom: 'right', sideTo: 'left' },
+    { from: 'book', to: 'reservation', label: '被预约 1:N', via: [[466, 360], [426, 360], [426, 540], [356, 540]], labelAt: [430, 450] },
+    { from: 'copy', to: 'loan', label: '被借 1:N', sideFrom: 'bottom', sideTo: 'top' }
+];
+
+const canvas = document.getElementById('canvas');
+const svg = document.getElementById('links');
+
+for (const e of entities) {
+    const el = document.createElement('div');
+    el.className = 'entity';
+    el.id = 'entity-' + e.id;
+    el.style.left = e.x + 'px';
+    el.style.top = e.y + 'px';
+    el.style.setProperty('--c1', e.c1);
+    el.style.setProperty('--c2', e.c2);
+    let rows = e.fields.map(f => {
+        const cls = f[0] === 'PK' ? 'pk' : (f[0] === 'FK' ? 'fk' : (f[0] === 'UK' ? 'uk' : ''));
+        return '<tr><td class="key ' + cls + '">' + f[0] + '</td><td class="name">' + f[1] + '</td><td class="type">' + f[2] + '</td><td class="desc">' + f[3] + '</td></tr>';
+    }).join('');
+    el.innerHTML = '<div class="ent-head"><span class="ent-icon">' + e.title.slice(0, 2) + '</span><b>' + e.title + '</b><small>' + e.sub + '</small></div>' +
+        '<table class="ent-table">' + rows + '</table>';
+    canvas.appendChild(el);
+}
+
+function rect(id) {
+    const el = document.getElementById('entity-' + id);
+    return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+}
+
+function anchor(r, side) {
+    if (side === 'bottom') return [r.x + r.w / 2, r.y + r.h];
+    if (side === 'top') return [r.x + r.w / 2, r.y];
+    if (side === 'left') return [r.x, r.y + r.h / 2];
+    if (side === 'right') return [r.x + r.w, r.y + r.h / 2];
+    return [r.x + r.w / 2, r.y + r.h / 2];
+}
+
+function addLabel(x, y, text) {
+    const width = Math.max(42, text.length * 8.2);
+    const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    bg.setAttribute('x', x - width / 2); bg.setAttribute('y', y - 8); bg.setAttribute('width', width); bg.setAttribute('height', 14);
+    bg.setAttribute('rx', 4); bg.setAttribute('class', 'link-label-bg');
+    svg.appendChild(bg);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y + 2); t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('class', 'link-label'); t.textContent = text;
+    svg.appendChild(t);
+}
+
+for (const rel of relations) {
+    const a = rect(rel.from), b = rect(rel.to);
+    let d, labelX, labelY;
+    if (rel.via) {
+        const pts = rel.via;
+        d = 'M ' + pts[0][0] + ' ' + pts[0][1] + ' L ' + pts.slice(1).map(p => p[0] + ' ' + p[1]).join(' L ');
+        labelX = rel.labelAt[0]; labelY = rel.labelAt[1];
+    } else {
+        const p1 = anchor(a, rel.sideFrom), p2 = anchor(b, rel.sideTo);
+        if (rel.sideFrom === 'bottom' && rel.sideTo === 'top') {
+            d = 'M ' + p1[0] + ' ' + p1[1] + ' C ' + p1[0] + ' ' + (p1[1] + 40) + ', ' + p2[0] + ' ' + (p2[1] - 40) + ', ' + p2[0] + ' ' + p2[1];
+        } else if (rel.sideFrom === 'right' && rel.sideTo === 'left') {
+            d = 'M ' + p1[0] + ' ' + p1[1] + ' C ' + (p1[0] + 45) + ' ' + p1[1] + ', ' + (p2[0] - 45) + ' ' + p2[1] + ', ' + p2[0] + ' ' + p2[1];
+        } else {
+            d = 'M ' + p1[0] + ' ' + p1[1] + ' C ' + p1[0] + ' ' + (p1[1] + 30) + ', ' + p2[0] + ' ' + (p2[1] + 30) + ', ' + p2[0] + ' ' + p2[1];
+        }
+        labelX = (p1[0] + p2[0]) / 2; labelY = (p1[1] + p2[1]) / 2;
+    }
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d); path.setAttribute('class', 'link');
+    svg.appendChild(path);
+    addLabel(labelX, labelY, rel.label);
+}
+</script>
+</body>
+</html>
