@@ -1,0 +1,68 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: SpringbootLibrary2026
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3307/library_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&useUnicode=true}
+    username: ${DB_USERNAME:library}
+    password: ${DB_PASSWORD:library123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 60MB
+  web:
+    resources:
+      static-locations:
+        - classpath:/static/
+        - file:./frontend/
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:SpringbootLibrary2026-HeJingBo-Library-Management-Secret-Key-2026}
+    expire-hours: ${JWT_EXPIRE_HOURS:12}
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  reservation-hold-hours: ${RESERVATION_HOLD_HOURS:48}
+  borrow-limit: ${BORROW_LIMIT:5}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173,http://127.0.0.1:5173}
+
+logging:
+  level:
+    root: INFO
+    com.hejingbo.library: INFO
+    org.hibernate.SQL: WARN
+  file:
+    name: ${LOG_FILE:./logs/library.log}
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7

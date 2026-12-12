@@ -1,0 +1,26 @@
+# Build output
+target/
+build/
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Local runtime files
+.local/
+uploads/
+logs/
+*.pid
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / test tooling (not required to run the project)
+node_modules/
+docs/screenshots/debug-*.png

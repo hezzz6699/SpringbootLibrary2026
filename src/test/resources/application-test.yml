@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:library_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+  sql:
+    init:
+      mode: never
+
+app:
+  upload-dir: target/test-uploads
+  jwt:
+    secret: SpringbootLibrary2026-Test-Secret-Key-At-Least-32-Characters
+  cors:
+    allowed-origins: http://localhost:8080
+
+logging:
+  level:
+    root: WARN
+    com.hejingbo.library: INFO
